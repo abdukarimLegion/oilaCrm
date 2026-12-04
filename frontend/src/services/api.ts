@@ -188,3 +188,41 @@ export interface ReceiptScanResult {
 export const dev = {
     reset: () => http<{ status: string }>('POST', '/dev/reset'),
 };
+
+// ---------- Analytics ----------
+
+export interface AnalyticsSummary {
+    income: number; expense: number; net: number; savingsRate: number | null;
+    txCount: number; avgDailyExpense: number; avgExpense: number; maxExpense: number;
+}
+export interface AnalyticsSlice {
+    id: string; nameCyrl: string; nameLatn: string; color: string; type: string | null;
+    income: number; expense: number; amount: number; count: number; share: number;
+    previousAmount: number; changePct: number | null;
+}
+export interface AnalyticsReport {
+    from: string; to: string; previousFrom: string; previousTo: string;
+    summary: AnalyticsSummary; previous: AnalyticsSummary;
+    monthly: { month: string; income: number; expense: number; net: number; savingsRate: number | null }[];
+    daily: { date: string; income: number; expense: number }[];
+    categories: AnalyticsSlice[]; members: AnalyticsSlice[]; wallets: AnalyticsSlice[];
+    weekdays: { dayOfWeek: number; expense: number; count: number; average: number }[];
+    topExpenses: { id: string; date: string; amount: number; categoryId: string; walletId: string; memberId: string; note?: string }[];
+    budgets: { categoryId: string; nameCyrl: string; nameLatn: string; color: string; limit: number; spent: number; percent: number; status: 'ok' | 'warning' | 'over' }[];
+    anomalies: { date: string; amount: number; zScore: number }[];
+    forecast: {
+        month: string; daysElapsed: number; daysInMonth: number; monthToDateExpense: number;
+        projectedExpense: number; monthlyBudgetLimit: number; projectedOverLimit: number;
+        totalBalance: number; runwayDays: number | null;
+    };
+}
+
+export const analytics = {
+    report: (from?: string, to?: string) => {
+        const q = new URLSearchParams();
+        if (from) q.set('from', from);
+        if (to) q.set('to', to);
+        const qs = q.toString();
+        return http<AnalyticsReport>('GET', `/analytics${qs ? `?${qs}` : ''}`);
+    },
+};

@@ -95,6 +95,7 @@ Barcha endpointlar `/api` prefiksi bilan:
 | POST | `/api/debts`, `/{id}/settle`, `/{id}/payments` | Қарз дефтери |
 | CRUD | `/api/recurring` | Муддатли тўловлар + auto-post |
 | PUT | `/api/settings` | Курс, oylik limit, alertlar |
+| GET | `/api/analytics?from=&to=` | To'liq tahlil: KPI + o'tgan davr bilan solishtirish, oylik/kunlik dinamika, toifa/a'zo/hamyon kesimi, hafta kunlari, top xarajatlar, limitlar, anomaliyalar, prognoz |
 | GET | `/api/rates` | CBU.uz valyuta kurslari (proxy) |
 | POST | `/api/ai/scan-receipt`, `/api/ai/budget-forecast` | Илтдан AI (ixtiyoriy GEMINI_API_KEY) |
 | POST | `/api/dev/reset` | Demo ma'lumotlarni qayta yuklash |

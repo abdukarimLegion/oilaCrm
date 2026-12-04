@@ -5,6 +5,7 @@ import { formatMoney, formatCompactMoney } from '../../utils/formatters';
 import { CategoryIcon } from '../Common/CategoryIcon';
 import { TrendingUp, Users, Wallet, ShieldCheck } from 'lucide-react';
 import { ExpenseHierarchyDashboard } from './ExpenseHierarchyDashboard';
+import { FullAnalytics } from './FullAnalytics';
 
 export const AnalyticsView: React.FC = () => {
   const {
@@ -130,6 +131,9 @@ export const AnalyticsView: React.FC = () => {
           <span>Жами мажбуриятлар (қарз): <strong className="text-rose-400">-{formatMoney(totalPayable, currency, language, exchangeRate)}</strong></span>
         </div>
       </div>
+
+      {/* Server-side full analysis (period, trends, forecast, budgets) */}
+      <FullAnalytics />
 
       {/* Modern Expense Hierarchy & Distribution Dashboard */}
       <ExpenseHierarchyDashboard />
