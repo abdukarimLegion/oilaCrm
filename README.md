@@ -99,6 +99,20 @@ Barcha endpointlar `/api` prefiksi bilan:
 | POST | `/api/ai/scan-receipt`, `/api/ai/budget-forecast` | Илтдан AI (ixtiyoriy GEMINI_API_KEY) |
 | POST | `/api/dev/reset` | Demo ma'lumotlarni qayta yuklash |
 
+## Deploy: PaaS (deployly.app, Railway, Render — Railpack/Nixpacks)
+
+Repo ildizida `Dockerfile` bor: u frontend'ni build qilib, Spring Boot jar ichiga joylaydi.
+Natija — **bitta servis**, bitta port (`$PORT`): SPA va `/api` birga ishlaydi.
+
+1. Servis yarating, Root Directory — repo ildizi (`/`), build usuli — Dockerfile.
+2. Postgres qo'shing va env o'rnating:
+   - `DATABASE_URL=postgres://user:pass@host:5432/db` (platforma bersa — avtomatik), **yoki**
+   - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
+3. Ixtiyoriy: `GEMINI_API_KEY`. `PORT` ni platforma o'zi beradi (yo'q bo'lsa 8080).
+
+Alternativa — ikki servis: Root Directory `backend` va `frontend`. Frontend servisida
+`BACKEND_URL=https://<backend-manzili>` env o'rnating (nginx `/api` ni shu yerga proksi qiladi).
+
 ## Deploy (GitHub Actions → ghcr.io → SSH)
 
 `main` branchga push bo'lsa:

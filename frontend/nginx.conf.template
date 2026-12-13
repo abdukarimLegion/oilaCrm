@@ -1,8 +1,9 @@
 # Оилавий Бюджет CRM — frontend nginx konfiguratsiyasi
-# SPA fallback valyuta kurslari → backend API proksi
+# SPA fallback + backend API proksi.
+# Docker image ishga tushganda ${PORT} va ${BACKEND_URL} env qiymatlari qo'yiladi (envsubst).
 
 server {
-    listen 80;
+    listen ${PORT};
     server_name _;
 
     root /usr/share/nginx/html;
@@ -24,11 +25,13 @@ server {
         add_header Cache-Control "public, immutable";
     }
 
-    # Backend API proksi (docker-compose tarmog'idagi servis nomi)
+    # Backend API proksi. BACKEND_URL: docker-compose'da http://backend:8080,
+    # PaaS'da backend servisining manzili (masalan https://oilacrm-api.deployly.app)
     location /api/ {
-        proxy_pass http://backend:8080;
+        proxy_pass ${BACKEND_URL};
         proxy_http_version 1.1;
-        proxy_set_header Host $host;
+        proxy_ssl_server_name on;
+        proxy_set_header Host $proxy_host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
